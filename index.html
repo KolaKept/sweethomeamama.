@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Home A Mama — Abbotsford BC Safe Water, Housing &amp; Human Rights Guard</title>
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --border: #334155;
+    --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8;
+    --ok: #34d399; --warn: #fbbf24; --danger: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 1.5rem 1rem 3rem; line-height: 1.55; }
+  .wrap { max-width: 1060px; margin: 0 auto; }
+  .badge { display: inline-block; background: #064e3b; color: var(--ok); padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 700; }
+  h1 { font-size: 1.95rem; margin: 0.5rem 0 0.25rem; }
+  .sub { color: var(--muted); margin: 0 0 1.25rem; }
+  .banner { background: #020617; border: 1px solid var(--accent); color: var(--accent); padding: 0.85rem 1rem; border-radius: 0.6rem; margin-bottom: 1.25rem; font-size: 0.93rem; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+  button, a.btn { background: #0284c7; color: #fff; border: none; padding: 0.55rem 0.95rem; border-radius: 0.5rem; font-weight: 600; cursor: pointer; font-size: 0.88rem; text-decoration: none; display: inline-block; }
+  button:hover, a.btn:hover { background: #0369a1; }
+  button.sec { background: #334155; }
+  button.warn { background: #d97706; }
+  button.danger { background: #dc2626; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 0.75rem; padding: 1.2rem; }
+  .card h3 { margin: 0 0 0.3rem; color: var(--accent); font-size: 1.06rem; }
+  .ok { color: var(--ok); font-weight: 700; }
+  .bad { color: var(--danger); font-weight: 700; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 0.75rem; padding: 1.25rem; margin-top: 1.25rem; }
+  .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.6rem; margin-top: 0.75rem; }
+  input, select { background: #0f172a; color: var(--text); border: 1px solid var(--border); padding: 0.5rem 0.7rem; border-radius: 0.45rem; font-size: 0.9rem; width: 100%; }
+  table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.88rem; }
+  th, td { text-align: left; padding: 0.55rem; border-bottom: 1px solid var(--border); }
+  th { color: var(--accent); }
+  ul { margin: 0.5rem 0 0; padding-left: 1.25rem; color: #cbd5e1; }
+  footer { margin-top: 2rem; color: var(--muted); font-size: 0.84rem; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">&#9679; SWEET HOME A MAMA &bull; ABBOTSFORD V2S/V2T &bull; BC RTA &amp; HUMAN RIGHTS SEC. 10</span>
+  <h1>Sweet Home A Mama</h1>
+  <p class="sub">Abbotsford BC Safe Drinking Water, Legal Tenancy Deposit (50% Cap), Occupancy &amp; Human Rights Code Guardrail</p>
+
+  <div id="status-banner" class="banner">Welcome to Sweet Home A Mama — Verify potable water, legal 50% deposits, occupancy limits, and BC Human Rights Code protections below.</div>
+  <div class="grid" style="margin-bottom: 1.25rem;">
+    <div class="card">
+      <div style="color:var(--muted);font-size:0.85rem;">Total People Housed (Compliant)</div>
+      <div id="kpi-housed" style="font-size:1.75rem;font-weight:800;color:var(--ok);">0</div>
+    </div>
+    <div class="card">
+      <div style="color:var(--muted);font-size:0.85rem;">Average Time to Housing</div>
+      <div id="kpi-avg-time" style="font-size:1.75rem;font-weight:800;color:var(--accent);">--</div>
+    </div>
+    <div class="card">
+      <div style="color:var(--muted);font-size:0.85rem;">Fastest Verified Placement</div>
+      <div id="kpi-fastest" style="font-size:1.75rem;font-weight:800;color:var(--ok);">--</div>
+    </div>
+    <div class="card">
+      <div style="color:var(--muted);font-size:0.85rem;">Illegal Deposits / HRC Blocks</div>
+      <div id="kpi-blocked" style="font-size:1.75rem;font-weight:800;color:var(--danger);">0</div>
+    </div>
+  </div>
+  <div class="toolbar">
+    <button onclick="exportAuditCsv()">Download Compliance Audit CSV</button>
+    <button class="sec" onclick="resetDemoUnits()">Reset Abbotsford Demo Units</button>
+    <a class="btn sec" href="https://github.io" target="_blank">Open EnjoyableCharm Shift Board</a>
+    <a class="btn sec" href="https://onrender.com" target="_blank">Open Biofeedback Engine</a>
+  </div>
+<a class="btn sec" href="https://gov.bc.ca" target="_blank">BC RTB Official Portal</a>
+
+  <div id="units-grid" class="grid"></div>
+
+  <div class="panel">
+    <h2 style="margin:0 0 0.25rem; font-size:1.18rem; color:var(--accent);">Add Abbotsford Viewing / Rental Unit &amp; 72-Hour Follow-Up Check</h2>
+    <p style="margin:0; color:var(--muted); font-size:0.9rem;">Automatically blocks units if requested security deposit exceeds BC RTA Section 19 (50% of 1 month rent) or if potable water fails.</p>
+    <div class="form-row">
+      <input id="u-name" placeholder="Suite / Building Name (e.g., Mill Lake 1BR)">
+      <select id="u-area">
+        <option value="V2S (Central / UFV / South Fraser)">V2S (Central / UFV / South Fraser)</option>
+        <option value="V2T (Clearbrook / West Abbotsford)">V2T (Clearbrook / West Abbotsford)</option>
+      </select>
+      <input id="u-rent" type="number" placeholder="Monthly Rent ($ CAD)">
+      <input id="u-dep" type="number" placeholder="Requested Deposit ($ CAD)">
+      <input id="u-cap" type="number" placeholder="Max Legal Occupants (e.g., 2)">
+      <button onclick="addNewUnit()">Verify &amp; Add Unit</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin:0 0 0.4rem; font-size:1.18rem; color:var(--accent);">BC Human Rights Code (Section 10) &amp; Live Water Act Conduct</h2>
+    <ul>
+      <li><strong>Potable Drinking Water &amp; Essential Plumbing (BC Drinking Water Protection Act &amp; RTA Sec. 32):</strong> Every suite must have safe, running potable hot/cold water and sanitation; any water shutoff, contamination, or boil-water hazard locks occupancy immediately.</li>
+      <li><strong>Lawful Source of Income (BC Human Rights Code Sec. 10):</strong> Landlords cannot discriminate based on wages, EI benefits, pensions, student funding, or BC income/disability assistance.</li>
+      <li><strong>Family Status, Marital Status, Disability &amp; Service Animals:</strong> Equal tenancy access regardless of children, family structure, disability, or certified guide/service animals.</li>
+      <li><strong>Ancestry, Race, Colour, Place of Origin, Religion, Sex, Gender Identity &amp; Age (19+):</strong> Equal screening standards across all Abbotsford rentals.</li>
+      <li><strong>BC Residential Tenancy Act Deposit Cap (RTA Sec. 19):</strong> Maximum security deposit is strictly <strong>50% of 1 month's rent</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin:0 0 0.4rem; font-size:1.18rem; color:var(--accent);">Private Local Compliance &amp; Viewing Audit Log (Stored on Your Device)</h2>
+    <table>
+      <thead><tr><th>Timestamp</th><th>Unit</th><th>Action / Outcome</th><th>Details</th></tr></thead>
+      <tbody id="audit-body"></tbody>
+    </table>
+  </div>
+
+  <footer>
+    &copy; 2026 Ms. K. K. Chahal &bull; Sweet Home A Mama (Abbotsford, BC) &bull; Private browser storage under BC PIPA awareness.
+  </footer>
+</div>
+
+<script>
+const STORAGE_UNITS = "sham_units_v1";
+const STORAGE_LOGS = "sham_logs_v1";
+
+const DEFAULT_UNITS = [
+  { id: "u1", name: "South Fraser Way 1-Bedroom Legal Suite", area: "V2S (Central Abbotsford)", rent: 1450, deposit: 725, maxOcc: 2, curOcc: 0, waterOk: true, blockedReason: "", addedAt: Date.now() },
+  { id: "u2", name: "Clearbrook Road 2-Bedroom Ground Suite", area: "V2T (West Abbotsford)", rent: 1850, deposit: 925, maxOcc: 3, curOcc: 0, waterOk: true, blockedReason: "", addedAt: Date.now() },
+  { id: "u3", name: "McCallum / UFV Corridor Studio Suite", area: "V2S (University District)", rent: 1250, deposit: 625, maxOcc: 1, curOcc: 0, waterOk: true, blockedReason: "", addedAt: Date.now() }
+];
+
+function getUnits() {
+  const raw = localStorage.getItem(STORAGE_UNITS);
+  if (!raw) { localStorage.setItem(STORAGE_UNITS, JSON.stringify(DEFAULT_UNITS)); return JSON.parse(JSON.stringify(DEFAULT_UNITS)); }
+  return JSON.parse(raw);
+}
+function saveUnits(list) { localStorage.setItem(STORAGE_UNITS, JSON.stringify(list)); }
+
+function getLogs() { return JSON.parse(localStorage.getItem(STORAGE_LOGS) || "[]"); }
+function addLog(unitName, outcome, details) {
+  const logs = getLogs();
+  logs.unshift({ ts: new Date().toLocaleString(), unit: unitName, outcome, details });
+  localStorage.setItem(STORAGE_LOGS, JSON.stringify(logs));
+  renderLogs();
+}
+
+function setBanner(msg) { document.getElementById("status-banner").innerText = msg; }
+
+function renderUnits() {
+  const units = getUnits();
+  const grid = document.getElementById("units-grid");
+  grid.innerHTML = "";
+  units.forEach(u => {
+    const maxLegalDep = (u.rent * 0.5).toFixed(2);
+    const hrsElapsed = Math.floor((Date.now() - (u.addedAt || Date.now())) / 3600000);
+    const followUpBadge = hrsElapsed >= 72 ? '<span class="bad">72h Follow-Up Due</span>' : '<span class="ok">Within 72h Window</span>';
+    let statusHtml = "";
+    if (u.blockedReason) {
+      statusHtml = '<span class="bad">BLOCKED (' + u.blockedReason + ')</span>';
+    } else if (!u.waterOk) {
+      statusHtml = '<span class="bad">WATER UNSAFE / SHUTOFF</span>';
+    } else if (u.curOcc >= u.maxOcc) {
+      statusHtml = '<span class="bad">CAPACITY FULL (' + u.curOcc + '/' + u.maxOcc + ')</span>';
+    } else {
+      statusHtml = '<span class="ok">OPEN &amp; COMPLIANT (' + u.curOcc + '/' + u.maxOcc + ' Occupants)</span>';
+    }
+    grid.innerHTML +=
+      '<div class="card">' +
+        '<h3>' + u.name + '</h3>' +
+        '<div style="color:var(--muted);font-size:0.88rem;margin-bottom:0.45rem;">' + u.area + ' &bull; ' + followUpBadge + '</div>' +
+        '<div><strong>Rent:</strong> $' + u.rent.toFixed(2) + '/mo | <strong>Max Legal Deposit (50%):</strong> $' + maxLegalDep + '</div>' +
+        '<div><strong>Potable Water &amp; Plumbing:</strong> ' + (u.waterOk ? '<span class="ok">VERIFIED POTABLE</span>' : '<span class="bad">UNSAFE / SHUTOFF</span>') + '</div>' +
+        '<div style="margin-top:0.25rem;"><strong>Status:</strong> ' + statusHtml + '</div>' +
+        '<div style="margin-top:0.65rem;display:flex;flex-wrap:wrap;gap:0.35rem;">' +
+          '<button onclick="claimUnit(\'' + u.id + '\')">Claim Unit</button>' +
+          '<button class="warn" onclick="flagWater(\'' + u.id + '\')">Flag Water Issue</button>' +
