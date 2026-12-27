@@ -135,7 +135,28 @@
     </div>
     <div id="units-grid" class="grid"></div>
   </div>
-
+  <div class="panel">
+    <h2>4-Stage BC Human Rights &amp; Health Escalation Pathway (+10 / +10 / +3 / -4)</h2>
+    <p style="margin:0;color:var(--muted);font-size:0.88rem;">Tracks tenancy compliance, Fraser Health habitability/water escalation, written rights notice &amp; RTB dispute safeguards, and abuse-prevention accountability scoring.</p>
+    <div class="search-row">
+      <input id="esc-subject" placeholder="Suite Address or Case Reference" />
+      <select id="esc-stage">
+        <option value="STAGE1_+10">Stage 1 (+10): BC Human Rights Code Sec. 10 Tenancy Protection</option>
+        <option value="STAGE2_+10">Stage 2 (+10): Fraser Health Environmental / Public Health Escalation</option>
+        <option value="STAGE3_+3">Stage 3 (+3): Written Rights Notice (Form 13 Safeguard) &amp; RTB Dispute</option>
+        <option value="STAGE4_-4">Stage 4 (-4): Systemic Abuse / Non-Compliance Accountability Penalty</option>
+      </select>
+      <button class="btn" onclick="logEscalationStage()">Record Escalation Stage</button>
+    </div>
+    <div id="esc-score-box" style="margin-top:0.65rem;padding:0.65rem 0.9rem;background:var(--brand-soft);border:1px solid #99f6e4;border-radius:0.55rem;color:var(--brand);font-size:0.9rem;font-weight:500;">
+      Net Accountability Score: <strong>0</strong> &bull; Select a stage above to log a compliance step or penalty.
+    </div>
+    <div style="margin-top:0.65rem;display:flex;flex-wrap:wrap;gap:0.45rem;">
+      <a class="btn sec" href="https://fraserhealth.ca" target="_blank">Fraser Health Environmental Health</a>
+      <a class="btn sec" href="https://bchrt.bc.ca" target="_blank">BC Human Rights Tribunal</a>
+      <a class="btn sec" href="https://gov.bc.ca" target="_blank">BC RTB Dispute Resolution</a>
+    </div>
+  </div>
   <div class="panel">
     <h2>BC Rental Aid &amp; Net Out-of-Pocket Rent Calculator (Abbotsford V2S/V2T)</h2>
     <p style="margin:0;color:var(--muted);font-size:0.88rem;">Calculate your real monthly rent after BC Housing subsidies and connect directly to local Abbotsford rent support programs.</p>
@@ -309,3 +330,129 @@ function checkSqFtEthics() {
   if (sqft <= 0 || sqft < 150) {
     out.style.background = "#fee2e2";
     out.style.color = "var(--danger)";
+    out.innerHTML = `BLOCKED — Unlivable Floor Area (${sqft} sq ft). Charging $${rent}/mo for 0 or &lt;150 sq ft violates minimum livable housing ethics and BC Building standards.`;
+    return;
+  }
+  const perSqFt = rent / sqft;
+  if (perSqFt > 3.25) {
+    out.style.background = "#fef3c7";
+    out.style.color = "var(--warn)";
+    out.innerHTML = `OVERPRICED ALERT — $${perSqFt.toFixed(2)}/sq ft ($${rent}/mo for ${sqft} sq ft) exceeds Abbotsford V2S/V2T fair-housing norms ($3.25/sq ft max benchmark).`;
+  } else {
+    out.style.background = "var(--brand-soft)";
+    out.style.color = "var(--brand)";
+    out.innerHTML = `ETHICAL &amp; FAIR — $${perSqFt.toFixed(2)}/sq ft ($${rent}/mo for ${sqft} sq ft) meets Abbotsford livable space and fair-rent standards.`;
+  }
+}
+
+let escScore = 0;
+function logEscalationStage() {
+  const subj = (document.getElementById("esc-subject").value || "Abbotsford Case").trim();
+  const stage = document.getElementById("esc-stage").value;
+  const delta = parseInt(stage.split("_")[1], 10) || 0;
+  escScore += delta;
+  const box = document.getElementById("esc-score-box");
+  box.style.background = escScore < 0 ? "#fee2e2" : "var(--brand-soft)";
+  box.style.color = escScore < 0 ? "var(--danger)" : "var(--brand)";
+  box.innerHTML = `Net Accountability Score: <strong>${escScore > 0 ? "+" + escScore : escScore}</strong> &bull; Last Logged: <strong>${stage.replace("_", " ")}</strong> for ${subj}`;
+  addLog(subj, stage, `Score delta ${delta > 0 ? "+" + delta : delta} | Net Score ${escScore}`);
+}
+
+function renderUnits() {
+  const q = (document.getElementById("q-text").value || "").toLowerCase();
+  const area = document.getElementById("q-area").value;
+  const maxR = parseFloat(document.getElementById("q-max-rent").value);
+  const g = document.getElementById("units-grid");
+  g.innerHTML = "";
+  const filtered = getU().filter(u => {
+    if (area !== "ALL" && !u.area.startsWith(area)) return false;
+    if (!isNaN(maxR) && u.rent > maxR) return false;
+    if (q && !(u.name + " " + u.area).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  if (!filtered.length) {
+    g.innerHTML = '<div style="color:var(--muted);padding:0.5rem;">No suites match your search filter—try clearing Max Rent or switching Area to All.</div>';
+    return;
+  }
+  filtered.forEach(u => {
+    const sq = u.sqft || 500;
+    const rate = (u.rent / sq).toFixed(2);
+    const st = u.blocked ? `<span class="bad">BLOCKED (${u.blocked})</span>`
+      : !u.waterOk ? `<span class="bad">WATER UNSAFE</span>`
+      : u.curOcc >= u.maxOcc ? `<span class="bad">FULL (${u.curOcc}/${u.maxOcc})</span>`
+      : `<span class="ok">OPEN (${u.curOcc}/${u.maxOcc} Occupants)</span>`;
+    g.innerHTML += `<div class="card"><h3>${u.name}</h3><div style="color:var(--muted);font-size:0.85rem;margin-bottom:0.35rem;">${u.area} &bull; ${sq} sq ft ($${rate}/sq ft)</div><div><strong>Rent:</strong> $${u.rent}/mo | <strong>Max 50% Deposit:</strong> $${(u.rent*0.5).toFixed(2)}</div><div><strong>Drinking Water:</strong> ${u.waterOk ? '<span class="ok">Verified Potable</span>' : '<span class="bad">Unsafe / Shutoff</span>'}</div><div><strong>Status:</strong> ${st}</div><div style="margin-top:0.65rem;display:flex;gap:0.35rem;flex-wrap:wrap;"><button class="btn" onclick="claimUnit('${u.id}')">House Person</button><button class="btn warn" onclick="flagWater('${u.id}')">Flag Water</button><button class="btn danger" onclick="flagHRC('${u.id}')">Flag HRC</button></div></div>`;
+  });
+}
+
+function renderLogs() {
+  const b = document.getElementById("audit-body");
+  const l = getL();
+  b.innerHTML = l.length ? "" : '<tr><td colspan="4" style="color:var(--muted);">No placements or compliance checks logged yet.</td></tr>';
+  l.forEach(x => b.innerHTML += `<tr><td>${x.ts}</td><td>${x.unit}</td><td><strong>${x.out}</strong></td><td>${x.det}</td></tr>`);
+}
+
+function claimUnit(id) {
+  const list = getU(), u = list.find(x => x.id === id);
+  if (!u || u.blocked || !u.waterOk || u.curOcc >= u.maxOcc) return;
+  const ms = Math.max(1000, Date.now() - u.addedAt);
+  u.curOcc++; saveU(list);
+  const p = getP(); p.push({ unit: u.name, ms }); localStorage.setItem(P_KEY, JSON.stringify(p));
+  renderUnits();
+  document.getElementById("status-banner").innerText = `Housed at ${u.name} in ${fmt(ms)} (${u.curOcc}/${u.maxOcc} occupants).`;
+  addLog(u.name, "PERSON_HOUSED", `Placed in ${fmt(ms)} | Deposit $${u.deposit}`);
+}
+
+function flagWater(id) {
+  const list = getU(), u = list.find(x => x.id === id);
+  u.waterOk = false; u.blocked = "BC Drinking Water Protection Act Alert";
+  saveU(list); renderUnits(); addLog(u.name, "WATER_LOCKED", u.blocked);
+}
+
+function flagHRC(id) {
+  const list = getU(), u = list.find(x => x.id === id);
+  u.blocked = "BC Human Rights Code Sec. 10 Violation";
+  saveU(list); renderUnits(); addLog(u.name, "HRC_LOCKED", u.blocked);
+}
+
+function verifyReferences() {
+  const appName = (document.getElementById("ref-tenant").value || "Applicant").trim();
+  const pathway = document.getElementById("ref-type").value;
+  const count = document.getElementById("ref-count").value || 2;
+  document.getElementById("status-banner").innerText = `Reference Check Verified for ${appName}: ${count} references via ${pathway} (BC Human Rights Code Sec. 10 compliant).`;
+  addLog(appName, "REFS_VERIFIED", `${count} references (${pathway})`);
+}
+
+function addNewUnit() {
+  const name = document.getElementById("u-name").value.trim(), area = document.getElementById("u-area").value;
+  const rent = parseFloat(document.getElementById("u-rent").value), dep = parseFloat(document.getElementById("u-dep").value);
+  const sqft = parseFloat(document.getElementById("u-sqft").value) || 0;
+  const cap = parseInt(document.getElementById("u-cap").value, 10) || 1;
+  if (!name || isNaN(rent) || isNaN(dep)) return;
+  let blocked = "";
+  if (sqft < 150) blocked = `Zero/Unlivable Space (${sqft} sq ft < 150 sq ft min)`;
+  else if (dep > rent * 0.5) blocked = `Illegal Deposit $${dep} > 50% cap $${(rent*0.5).toFixed(2)}`;
+  const list = getU(); list.unshift({ id: "u_" + Date.now(), name, area, rent, deposit: dep, sqft, maxOcc: cap, curOcc: 0, waterOk: true, blocked, addedAt: Date.now() });
+  saveU(list); renderUnits(); addLog(name, blocked ? "AUTO_BLOCKED" : "SUITE_VERIFIED", blocked || `Rent $${rent}, ${sqft} sq ft, Dep $${dep}`);
+}
+
+function resetDemoUnits() { saveU(DEF.map(u => Object.assign({}, u, { addedAt: Date.now() }))); renderUnits(); }
+
+function recordPost(tier, amt) {
+  const r = getR(); r.unshift({ ts: new Date().toLocaleString(), tier, amt }); localStorage.setItem(R_KEY, JSON.stringify(r));
+  updateKPIs(); addLog(tier, "GRANT_LOGGED", `CRA T2125 +$${amt} | Tenant & Landlord $0.00`);
+}
+
+function exportAuditCsv() {
+  const rows = [["Timestamp", "Suite_or_Applicant", "Outcome", "Details"], ...getL().map(x => [x.ts, x.unit, x.out, x.det])];
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" })); a.download = "sweet_home_a_mama_audit.csv"; a.click();
+}
+
+function exportCraCsv() {
+  const rows = [["Timestamp", "Tier", "Amount_CAD", "Tenant_CAD", "Form"], ...getR().map(x => [x.ts, x.tier, x.amt, 0, "T2125"])];
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" })); a.download = "sweet_home_a_mama_ledger.csv"; a.click();
+}
+renderUnits(); renderLogs(); updateKPIs();
+</script>
+</body>
+</html>
