@@ -135,6 +135,35 @@
     </div>
     <div id="units-grid" class="grid"></div>
   </div>
+
+  <div class="panel">
+    <h2>BC Rental Aid &amp; Net Out-of-Pocket Rent Calculator (Abbotsford V2S/V2T)</h2>
+    <p style="margin:0;color:var(--muted);font-size:0.88rem;">Calculate your real monthly rent after BC Housing subsidies and connect directly to local Abbotsford rent support programs.</p>
+    <div class="search-row">
+      <input id="aid-rent" type="number" placeholder="Monthly Rent ($ CAD)" oninput="calcRentalAid()" />
+      <input id="aid-sub" type="number" placeholder="Monthly Rental Aid / Subsidy ($)" oninput="calcRentalAid()" />
+      <select id="aid-prog" onchange="calcRentalAid()">
+        <option value="RAP (BC Housing Working Families)">BC Housing RAP (Working Families)</option>
+        <option value="SAFER (Seniors 60+)">BC Housing SAFER (Seniors 60+)</option>
+        <option value="BC Shelter Allowance / PWD">BC Income / Disability Shelter Allowance</option>
+        <option value="Abbotsford Rent Bank (Archway)">Abbotsford / BC Rent Bank (Emergency Loan)</option>
+      </select>
+    </div>
+    <div id="aid-output" style="margin-top:0.65rem;padding:0.65rem 0.9rem;background:var(--brand-soft);border:1px solid #99f6e4;border-radius:0.55rem;color:var(--brand);font-size:0.9rem;font-weight:500;">
+      Enter Monthly Rent and Subsidy above to calculate your Net Rent and Legal 50% Deposit Cap.
+    </div>
+    <div style="margin-top:0.65rem;display:flex;flex-wrap:wrap;gap:0.45rem;">
+      <a class="btn sec" href="https://bchousing.org" target="_blank">Apply: BC Housing RAP</a>
+      <a class="btn sec" href="https://bchousing.org" target="_blank">Apply: BC Housing SAFER</a>
+      <a class="btn sec" href="https://bcrentbank.ca" target="_blank">Abbotsford / BC Rent Bank</a>
+      <a class="btn sec" href="https://gov.bc.ca" target="_blank">BC Shelter Supplement</a>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Fair Rent-per-Sq-Ft &amp; Zero-Sq-Ft Livability Self-Check Gate</h2>
+    <p style="margin:0;color:var(--muted);font-size:0.88rem;">Auto-blocks uninhabitable zero-sq-ft spaces (&lt;150 sq ft) and flags excessive Abbotsford rent-per-sq-ft price gouging (&gt;$3.25/sq ft).</p>
+    <div class="search-row">
   <div class="panel">
     <h2 id="t-refs">2-to-3 Reference Verification &amp; Corrections / Re-Entry Pathway</h2>
     <p style="margin:0;color:var(--muted);font-size:0.88rem;">Supports standard landlord/work references plus barrier-free alternatives (Corrections / institutional transition, caseworker, or community sponsor) under BC Human Rights Code Sec. 10.</p>
@@ -151,7 +180,7 @@
   </div>
 
   <div class="panel">
-    <h2>Add Abbotsford Rental Suite (Auto-Blocks &gt;50% Deposit &amp; Unsafe Water)</h2>
+    <h2>Add Abbotsford Rental Suite (Auto-Blocks &gt;50% Deposit &amp; Zero-Sq-Ft Units)</h2>
     <div class="search-row">
       <input id="u-name" placeholder="Suite Title (e.g. Mill Lake 1-Bed Suite)" />
       <select id="u-area">
@@ -160,6 +189,7 @@
       </select>
       <input id="u-rent" type="number" placeholder="Monthly Rent ($)" />
       <input id="u-dep" type="number" placeholder="Requested Deposit ($)" />
+      <input id="u-sqft" type="number" placeholder="Livable Sq Ft (min 150)" />
       <input id="u-cap" type="number" placeholder="Max Occupants" />
       <button class="btn" onclick="addNewUnit()">Verify &amp; List Suite</button>
       <button class="btn sec" onclick="resetDemoUnits()">Reset Demo Suites</button>
@@ -167,17 +197,16 @@
   </div>
 
   <div class="panel">
-    <h2>Landlord Paid Posting Tiers ($0 Free Forever for Tenants) &amp; CRA T2125 Ledger</h2>
-    <p style="margin:0 0 0.7rem;color:var(--muted);font-size:0.88rem;">Zero fees for renters (BC RTA Sec. 15) &bull; Tracks landlord listing fees and CRA $30,000 GST threshold.</p>
+    <h2>100% Open-Access Community Guarantee ($0.00 Free for Tenants &amp; Landlords)</h2>
+    <p style="margin:0 0 0.7rem;color:var(--muted);font-size:0.88rem;">Zero platform fees for renters and landlords (BC RTA Sec. 15) &bull; Optional voluntary grant/ledger log below.</p>
     <div class="kpis" style="margin-bottom:0.75rem;">
       <div class="kpi"><div class="lbl">Tenant Access</div><div class="val">$0.00 FREE</div></div>
-      <div class="kpi"><div class="lbl">CRA T2125 Gross Revenue</div><div id="kpi-rev" class="val">$0.00</div><div id="kpi-gst" style="font-size:0.78rem;color:var(--muted);">$30,000 GST Threshold</div></div>
-      <div class="kpi"><div class="lbl">25% Tax Reserve</div><div id="kpi-tax" class="val">$0.00</div></div>
+      <div class="kpi"><div class="lbl">Landlord Listing Fee</div><div class="val">$0.00 FREE</div></div>
+      <div class="kpi"><div class="lbl">Community Grant / Ledger</div><div id="kpi-rev" class="val">$0.00</div><div id="kpi-gst" style="font-size:0.78rem;color:var(--muted);">CRA T2125 Tracking</div></div>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-      <button class="btn" onclick="recordPost('Single Verified Suite', 29)">Record Landlord Post ($29 CAD)</button>
-      <button class="btn" onclick="recordPost('Multi-Unit Manager Pass', 99)">Record Manager Pass ($99 CAD)</button>
-      <button class="btn sec" onclick="exportCraCsv()">Download CRA T2125 CSV</button>
+      <button class="btn" onclick="recordPost('Community Housing Grant', 50)">Log Community Grant ($50 CAD)</button>
+      <button class="btn sec" onclick="exportCraCsv()">Download Ledger CSV</button>
     </div>
   </div>
 
@@ -195,11 +224,11 @@
 </div>
 
 <script>
-const U_KEY = "sham_u5", L_KEY = "sham_l5", P_KEY = "sham_p5", R_KEY = "sham_r5";
+const U_KEY = "sham_u6", L_KEY = "sham_l6", P_KEY = "sham_p6", R_KEY = "sham_r6";
 const DEF = [
-  { id: "u1", name: "South Fraser Way 1-Bedroom Legal Suite", area: "V2S (Central / UFV / South Fraser)", rent: 1450, deposit: 725, maxOcc: 2, curOcc: 0, waterOk: true, blocked: "", addedAt: Date.now() },
-  { id: "u2", name: "Clearbrook Road 2-Bedroom Ground Suite", area: "V2T (Clearbrook / West Abbotsford)", rent: 1850, deposit: 925, maxOcc: 3, curOcc: 0, waterOk: true, blocked: "", addedAt: Date.now() },
-  { id: "u3", name: "McCallum / UFV Corridor Studio Suite", area: "V2S (Central / UFV / South Fraser)", rent: 1250, deposit: 625, maxOcc: 1, curOcc: 0, waterOk: true, blocked: "", addedAt: Date.now() }
+  { id: "u1", name: "South Fraser Way 1-Bedroom Legal Suite", area: "V2S (Central / UFV / South Fraser)", rent: 1450, deposit: 725, sqft: 650, maxOcc: 2, curOcc: 0, waterOk: true, blocked: "", addedAt: Date.now() },
+  { id: "u2", name: "Clearbrook Road 2-Bedroom Ground Suite", area: "V2T (Clearbrook / West Abbotsford)", rent: 1850, deposit: 925, sqft: 880, maxOcc: 3, curOcc: 0, waterOk: true, blocked: "", addedAt: Date.now() },
+  { id: "u3", name: "McCallum / UFV Corridor Studio Suite", area: "V2S (Central / UFV / South Fraser)", rent: 1250, deposit: 625, sqft: 450, maxOcc: 1, curOcc: 0, waterOk: true, blocked: "", addedAt: Date.now() }
 ];
 
 const LANGS = {
@@ -244,8 +273,6 @@ function updateKPIs() {
   document.getElementById("kpi-fastest").innerText = p.length ? fmt(Math.min(...p.map(x => x.ms))) : "--";
   const tot = r.reduce((a, b) => a + b.amt, 0);
   document.getElementById("kpi-rev").innerText = "$" + tot.toFixed(2);
-  document.getElementById("kpi-tax").innerText = "$" + (tot * 0.25).toFixed(2);
-  document.getElementById("kpi-gst").innerText = tot >= 30000 ? "5% GST Registration Required" : "$" + (30000 - tot).toFixed(2) + " remaining under $30k CRA GST limit";
 }
 
 function addLog(unit, out, det) {
@@ -255,97 +282,30 @@ function addLog(unit, out, det) {
   renderLogs(); updateKPIs();
 }
 
-function renderUnits() {
-  const q = (document.getElementById("q-text").value || "").toLowerCase();
-  const area = document.getElementById("q-area").value;
-  const maxR = parseFloat(document.getElementById("q-max-rent").value);
-  const g = document.getElementById("units-grid");
-  g.innerHTML = "";
-  const filtered = getU().filter(u => {
-    if (area !== "ALL" && !u.area.startsWith(area)) return false;
-    if (!isNaN(maxR) && u.rent > maxR) return false;
-    if (q && !(u.name + " " + u.area).toLowerCase().includes(q)) return false;
-    return true;
-  });
-  if (!filtered.length) {
-    g.innerHTML = '<div style="color:var(--muted);padding:0.5rem;">No suites match your search filter—try clearing Max Rent or switching Area to All.</div>';
+function calcRentalAid() {
+  const rent = parseFloat(document.getElementById("aid-rent").value);
+  const sub = parseFloat(document.getElementById("aid-sub").value) || 0;
+  const prog = document.getElementById("aid-prog").value;
+  const out = document.getElementById("aid-output");
+  if (isNaN(rent) || rent <= 0) {
+    out.innerText = "Enter Monthly Rent and Subsidy above to calculate your Net Rent and Legal 50% Deposit Cap.";
     return;
   }
-  filtered.forEach(u => {
-    const st = u.blocked ? `<span class="bad">BLOCKED (${u.blocked})</span>`
-      : !u.waterOk ? `<span class="bad">WATER UNSAFE</span>`
-      : u.curOcc >= u.maxOcc ? `<span class="bad">FULL (${u.curOcc}/${u.maxOcc})</span>`
-      : `<span class="ok">OPEN (${u.curOcc}/${u.maxOcc} Occupants)</span>`;    g.innerHTML += `<div class="card"><h3>${u.name}</h3><div style="color:var(--muted);font-size:0.85rem;margin-bottom:0.35rem;">${u.area} &bull; Listed ${fmt(Date.now() - u.addedAt)} ago</div><div><strong>Rent:</strong> $${u.rent}/mo | <strong>Max 50% Deposit:</strong> $${(u.rent*0.5).toFixed(2)}</div><div><strong>Drinking Water:</strong> ${u.waterOk ? '<span class="ok">Verified Potable</span>' : '<span class="bad">Unsafe / Shutoff</span>'}</div><div><strong>Status:</strong> ${st}</div><div style="margin-top:0.65rem;display:flex;gap:0.35rem;flex-wrap:wrap;"><button class="btn" onclick="claimUnit('${u.id}')">House Person</button><button class="btn warn" onclick="flagWater('${u.id}')">Flag Water</button><button class="btn danger" onclick="flagHRC('${u.id}')">Flag HRC</button></div></div>`;
-  });
+  const net = Math.max(0, rent - sub);
+  const maxDep = (rent * 0.5).toFixed(2);
+  out.innerHTML = `Program: <strong>${prog}</strong> &bull; Net Out-of-Pocket Rent: <strong>$${net.toFixed(2)}/mo</strong> (Subsidy: $${sub.toFixed(2)}) &bull; Max Legal Deposit (50%): <strong>$${maxDep}</strong>`;
 }
 
-function renderLogs() {
-  const b = document.getElementById("audit-body");
-  const l = getL();
-  b.innerHTML = l.length ? "" : '<tr><td colspan="4" style="color:var(--muted);">No placements or compliance checks logged yet.</td></tr>';
-  l.forEach(x => b.innerHTML += `<tr><td>${x.ts}</td><td>${x.unit}</td><td><strong>${x.out}</strong></td><td>${x.det}</td></tr>`);
-}
-
-function claimUnit(id) {
-  const list = getU(), u = list.find(x => x.id === id);
-  if (!u || u.blocked || !u.waterOk || u.curOcc >= u.maxOcc) return;
-  const ms = Math.max(1000, Date.now() - u.addedAt);
-  u.curOcc++; saveU(list);
-  const p = getP(); p.push({ unit: u.name, ms }); localStorage.setItem(P_KEY, JSON.stringify(p));
-  renderUnits();
-  document.getElementById("status-banner").innerText = `Housed at ${u.name} in ${fmt(ms)} (${u.curOcc}/${u.maxOcc} occupants).`;
-  addLog(u.name, "PERSON_HOUSED", `Placed in ${fmt(ms)} | Deposit $${u.deposit}`);
-}
-
-function flagWater(id) {
-  const list = getU(), u = list.find(x => x.id === id);
-  u.waterOk = false; u.blocked = "BC Drinking Water Protection Act Alert";
-  saveU(list); renderUnits(); addLog(u.name, "WATER_LOCKED", u.blocked);
-}
-
-function flagHRC(id) {
-  const list = getU(), u = list.find(x => x.id === id);
-  u.blocked = "BC Human Rights Code Sec. 10 Violation";
-  saveU(list); renderUnits(); addLog(u.name, "HRC_LOCKED", u.blocked);
-}
-
-function verifyReferences() {
-  const appName = (document.getElementById("ref-tenant").value || "Applicant").trim();
-  const pathway = document.getElementById("ref-type").value;
-  const count = document.getElementById("ref-count").value || 2;
-  document.getElementById("status-banner").innerText = `Reference Check Verified for ${appName}: ${count} references via ${pathway} (BC Human Rights Code Sec. 10 compliant).`;
-  addLog(appName, "REFS_VERIFIED", `${count} references (${pathway})`);
-}
-
-function addNewUnit() {
-  const name = document.getElementById("u-name").value.trim(), area = document.getElementById("u-area").value;
-  const rent = parseFloat(document.getElementById("u-rent").value), dep = parseFloat(document.getElementById("u-dep").value);
-  const cap = parseInt(document.getElementById("u-cap").value, 10) || 1;
-  if (!name || isNaN(rent) || isNaN(dep)) return;
-  const blocked = dep > rent * 0.5 ? `Illegal Deposit $${dep} > 50% cap $${(rent*0.5).toFixed(2)}` : "";
-  const list = getU(); list.unshift({ id: "u_" + Date.now(), name, area, rent, deposit: dep, maxOcc: cap, curOcc: 0, waterOk: true, blocked, addedAt: Date.now() });
-  saveU(list); renderUnits(); addLog(name, blocked ? "AUTO_BLOCKED" : "SUITE_VERIFIED", blocked || `Rent $${rent}, Dep $${dep}`);
-}
-
-function resetDemoUnits() { saveU(DEF.map(u => Object.assign({}, u, { addedAt: Date.now() }))); renderUnits(); }
-
-function recordPost(tier, amt) {
-  const r = getR(); r.unshift({ ts: new Date().toLocaleString(), tier, amt }); localStorage.setItem(R_KEY, JSON.stringify(r));
-  updateKPIs(); addLog(tier, "LANDLORD_PAID", `CRA T2125 +$${amt} | Tenant $0.00`);
-}
-
-function exportAuditCsv() {
-  const rows = [["Timestamp", "Suite_or_Applicant", "Outcome", "Details"], ...getL().map(x => [x.ts, x.unit, x.out, x.det])];
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" })); a.download = "sweet_home_a_mama_audit.csv"; a.click();
-}
-
-function exportCraCsv() {
-  const rows = [["Timestamp", "Tier", "Landlord_CAD", "Tenant_CAD", "Form"], ...getR().map(x => [x.ts, x.tier, x.amt, 0, "T2125"])];
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" })); a.download = "sweet_home_a_mama_cra_t2125.csv"; a.click();
-}
-
-renderUnits(); renderLogs(); updateKPIs();
-</script>
-</body>
-</html>
-
+function checkSqFtEthics() {
+  const rent = parseFloat(document.getElementById("sqft-rent").value);
+  const sqft = parseFloat(document.getElementById("sqft-size").value);
+  const out = document.getElementById("sqft-output");
+  if (isNaN(rent) || isNaN(sqft)) {
+    out.style.background = "#f1f5f9";
+    out.style.color = "var(--text)";
+    out.innerText = "Enter Monthly Rent and Floor Area (Sq Ft) to run the ethical livability & fair-pricing check.";
+    return;
+  }
+  if (sqft <= 0 || sqft < 150) {
+    out.style.background = "#fee2e2";
+    out.style.color = "var(--danger)";
