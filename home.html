@@ -523,6 +523,63 @@ addNewUnit = async function() {
 updateAuthUI();
 syncCloudSuites();
 renderUnits(); renderLogs(); updateKPIs();
+  const CLOUD_API = "https://onrender.com";
+let currentMember = JSON.parse(localStorage.getItem("sham_user") || "null");
+
+function updateAuthUI() {
+  const el = document.getElementById("auth-status");
+  if (!el) return;
+  el.innerText = currentMember
+    ? `Signed In: ${currentMember.name} (${currentMember.role}) • Live Cloud Sync Active`
+    : "Status: Guest Mode • Sign in above to tag listings and sync with Abbotsford Cloud.";
+}
+
+function signInMember() {
+  const name = (document.getElementById("auth-name").value || "").trim();
+  const role = document.getElementById("auth-role").value;
+  if (!name) return;
+  currentMember = { name, role };
+  localStorage.setItem("sham_user", JSON.stringify(currentMember));
+  updateAuthUI();
+  addLog(name, "MEMBER_SIGNED_IN", `Role: ${role}`);
+  syncCloudSuites();
+}
+
+async function syncCloudSuites() {
+  try {
+    const res = await fetch(CLOUD_API);
+    const data = await res.json();
+    if (data && Array.isArray(data.suites) && data.suites.length) {
+      saveU(data.suites.map(s => Object.assign({ addedAt: Date.now() }, s)));
+      renderUnits();
+      document.getElementById("status-banner").innerText = `Live Sync Complete: ${data.suites.length} verified Abbotsford V2S/V2T suites loaded from cloud.`;
+    }
+  } catch (e) {
+    document.getElementById("status-banner").innerText = "Offline/Local Mode: Showing cached Abbotsford suites (cloud waking up).";
+  }
+}
+
+const origAddNewUnit = addNewUnit;
+addNewUnit = async function() {
+  const name = document.getElementById("u-name").value.trim(), area = document.getElementById("u-area").value;
+  const rent = parseFloat(document.getElementById("u-rent").value), dep = parseFloat(document.getElementById("u-dep").value);
+  const sqft = parseFloat(document.getElementById("u-sqft").value) || 0;
+  const cap = parseInt(document.getElementById("u-cap").value, 10) || 1;
+  origAddNewUnit();
+  if (!name || isNaN(rent) || isNaN(dep)) return;
+  try {
+    await fetch(CLOUD_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, area, rent, deposit: dep, sqft, maxOcc: cap, postedBy: currentMember ? `${currentMember.name} (${currentMember.role})` : "Community Member" })
+    });
+        syncCloudSuites();
+  } catch (e) {}
+};
+renderUnits(); renderLogs(); updateKPIs();
+updateAuthUI();
+syncCloudSuites();
 </script>
 </body>
 </html>
+
